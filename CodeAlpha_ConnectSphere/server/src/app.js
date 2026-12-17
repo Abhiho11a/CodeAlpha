@@ -15,7 +15,14 @@ export const app = express(),
 app.locals.io = sockets(server);
 if (process.env.TRUST_PROXY === "1") app.set("trust proxy", 1);
 app.use(
-  helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }),
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        imgSrc: ["'self'", "data:", "blob:", "https://res.cloudinary.com"],
+      },
+    },
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  }),
   cors({ origin, credentials: true }),
 );
 app.use((req, res, next) => {
@@ -29,6 +36,16 @@ app.use((req, res, next) => {
 });
 app.use("/uploads", express.static("uploads", { index: false }));
 app.use("/api/v1", cookieParser(), express.json({ limit: "32kb" }), api);
+if (process.env.NODE_ENV === "production") {
+  app.use(express.static("client/dist"));
+  app.get(
+    /^(?!\/(?:api|uploads|assets|socket\.io)(?:\/|$)).*/,
+    (req, res, next) => {
+      if (!req.accepts("html")) return next();
+      res.sendFile("client/dist/index.html", { root: process.cwd() });
+    },
+  );
+}
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);

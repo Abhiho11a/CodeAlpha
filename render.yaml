@@ -1,0 +1,95 @@
+services:
+  - type: web
+    name: abhiho11a-shopsphere
+    runtime: node
+    plan: free
+    rootDir: CodeAlpha_ShopSphere
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: ORIGIN="$RENDER_EXTERNAL_URL" npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.19.0"
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+  - type: web
+    name: abhiho11a-connectsphere
+    runtime: node
+    plan: free
+    rootDir: CodeAlpha_ConnectSphere
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: CLIENT_ORIGIN="$RENDER_EXTERNAL_URL" npm run server
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.19.0"
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CLOUDINARY_URL
+        sync: false
+  - type: web
+    name: abhiho11a-taskforge
+    runtime: node
+    plan: free
+    rootDir: CodeAlpha_TaskForge
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: CLIENT_ORIGIN="$RENDER_EXTERNAL_URL" npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.19.0"
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: PROXY_HOPS
+        value: "1"
+  - type: web
+    name: abhiho11a-syncmeet
+    runtime: node
+    plan: free
+    rootDir: CodeAlpha_SyncMeet
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: ORIGIN="$RENDER_EXTERNAL_URL" npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.19.0"
+      - key: NODE_ENV
+        value: production
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: FILE_KEY
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
