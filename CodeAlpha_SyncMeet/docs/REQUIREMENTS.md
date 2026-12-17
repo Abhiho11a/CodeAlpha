@@ -1,0 +1,2 @@
+# SyncMeet scope
+CodeAlpha Task 4 requires authenticated multi-user media, screen capture, private file exchange, a shared drawing and writing surface, and encryption. Support these with invitations, live membership, device choices, chat, host moderation and persistent history. Limit rooms to four distinct accounts. Exclude recording and remote device activation. See REQUIREMENTS_TRACEABILITY.md for evidence.

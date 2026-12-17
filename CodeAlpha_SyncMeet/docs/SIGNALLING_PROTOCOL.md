@@ -1,0 +1,2 @@
+# Signalling contract
+Authenticate the handshake by session cookie. Join with an invitation code. Each authenticated socket occupies at most one seat. A second tab for the same account in a room is rejected. Target offer, answer and ice-candidate by socket ID within that room. Only the server supplies from. Socket.IO heartbeat disconnect releases the seat. Reconnect by joining again with fresh authorization, roster, snapshots and peer connections. Locked rooms allow only the host to enter.

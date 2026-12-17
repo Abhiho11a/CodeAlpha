@@ -1,0 +1,9 @@
+node_modules/
+.env
+dist/
+.private/
+test-results/
+playwright-report/
+*.log
+.cache/
+qa-artifacts/

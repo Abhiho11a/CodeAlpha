@@ -1,0 +1,10 @@
+# Defensive assurance
+A01–05, D01, I01–08, C01 Chrome, M01 and SM-01/02 verify application controls with disposable identities. Details are in the database, API and bug reports.
+
+**Session handling** — Verified bcrypt comparison, HttpOnly and SameSite flags, signed expiry under a test clock, post-logout rejection, guest and anonymous denial, and 429 after repeated empty registration forms. D01 used production-mode Express against a fresh loopback MongoDB instance. Direct plaintext was rejected, and simulated trusted-proxy HTTPS metadata yielded a Secure cookie, HSTS, CSP and the intended Origin. This is a configuration test, not an actual TLS connection.
+
+**Confirmed session UX defects** — SM-01 P1 left the session unresolved after a failed logout request. SM-02 P2 left cached history visible in a second tab. See 05 for cause, business impact and reproduction. Explicit retry, a protected transition and a sign-out broadcast address the browser behavior. The server already denied revoked requests. SM-06 P2 accepted the wrong JSON shape and now validates the envelope before persistence.
+
+**Media and storage** — Chrome getStats reported connected DTLS, negotiated SRTP and live incoming packets. Files were ciphertext on local disk, with altered authentication tags rejected. Private downloads require a live seat. Origin denial and room-scoped signalling were covered by existing tests. The server still processes cleartext signalling, chat, board and file contents.
+
+**Limits** — Defensive configuration and routine permission regression checks only. No offensive vulnerability discovery, exploitation, credential attacks or third-party scanning. No assurance of absence of vulnerabilities. The npm install audit reported zero known dependency findings at execution time. No Git history exists here to inspect for prior secrets. The ignore file covers .env, .private and qa-artifacts. Keep generated failure traces private. Verify HTTPS/WSS, secret management, reverse-proxy isolation, encryption of database volumes and backups and relay policy in staging.

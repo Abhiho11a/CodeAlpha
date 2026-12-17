@@ -1,0 +1,6 @@
+# Using SyncMeet
+1. Register with a display name, email and password. Use your name in the header to change your display name or avatar color. Profile changes apply to future joins.
+2. Create a meeting with an optional title or paste an invitation URL or code. A signed-out invite redirects back after login. Allow camera and microphone separately. In the lobby use the device settings button to select enabled inputs. Disable either device before joining or continue after permission denial.
+3. Copy the link and send it privately. Choose Join now. Each person uses a different account. The room displays local and remote connection information. Device buttons stop and restart capture.
+4. Use Share screen to select a surface. Stop through the browser or meeting button. Screen replaces camera while sharing. Chat, People, Files and Board open side panels. Select a simple TXT, PDF, PNG or JPEG file under 10 MiB. Download before expiry. Draw, erase or click to place text. Export a PNG before the host clears the board.
+5. In People the host can lock or unlock and remove participants. Removal persists. Leave exits only your own session. End meeting closes the room for everyone. Review your meetings in History. Sign out ends sessions across tabs.

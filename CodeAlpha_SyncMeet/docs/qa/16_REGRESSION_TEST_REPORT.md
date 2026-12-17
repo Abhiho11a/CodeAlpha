@@ -1,0 +1,10 @@
+# Regression and smoke results
+Original local build passed with 9 Vitest tests and 2 Playwright tests. The existing tests missed all eight historical issues. New targeted tests failed before the fixes. The baseline duplicate case observed 2 requests and 2 records. An array was accepted with 201 and one write. The other failures and screenshots are listed in 05.
+
+The fixed release candidate passed all 8 targeted cases. Creation now produced one request and one record. An invalid array returned 400 with no record. All 17 Vitest, both original Playwright and 14 extended Chromium cases passed. Firefox and WebKit failed during initialization and are BLOCKED for application assessment. No app failures were waived. The runner's exit code of 1 is preserved.
+
+Smoke included real boot health, SPA deep links, home, sign-in, registration, dashboard, fallback, WebSocket admission, stored account refresh, remote tracks, chat and files. Anonymous auth/me checks still produce expected 401 console messages. Network injection produced the intended offline and 500 errors. Some in-flight navigation requests were aborted. The browser monitor logs these events. Coverage of the secondary pages is supplemented by explicit receiving-side assertions.
+
+Test harness corrections included a syntax error in the initial stats helper, separate browser permission flags for denial tests, explicit WiredTiger with a pre-stop disk flush for planned persistence, and moving generated Playwright HTML outside linted source. Raw initial failures are retained under qa-artifacts. No timer increases, server permission changes, simulated successful endpoints or deleted failing cases were used to obtain passes.
+
+Final commands and exits under qa-artifacts/logs/final-exit.txt correspond to npm run lint (0), npm run build (0), npm test with verbose and JSON reporters (0), npm run e2e (0), and npm run qa with QA_RUN=final (1). Auxiliary npm ci in a fresh directory exited 0. Per-case durations and evidence keys are in 07.

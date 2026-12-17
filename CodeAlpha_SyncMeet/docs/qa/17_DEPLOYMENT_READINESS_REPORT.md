@@ -1,0 +1,8 @@
+# Deployment readiness
+Clean npm ci passed in a fresh directory containing copies of package.json and package-lock.json. Its audit reported zero known findings. npm warned that ESLint 9 is deprecated and blocked lifecycle scripts for bcrypt, esbuild and mongodb-memory-server. The clean install verified lockfile resolution. Compilation and execution used the workspace installation with working native binaries.
+
+The production client build passed and the actual Express static server returned the SPA on nested URLs. Vite emitted Zod annotation warnings. Node and test runners also reported the harmless NO_COLOR/FORCE_COLOR conflict. D01 used production mode to confirm rejection of plaintext and cookie/header policy with simulated proxy metadata. It did not establish an actual certificate or WSS connection.
+
+Deployment requires Node 24, one authoritative process, HTTPS with one trusted reverse proxy, WebSocket upgrades, exact ORIGIN, private TLS MongoDB with backups, durable private storage, independent JWT_SECRET and FILE_KEY, and configured relay service. The SPA uses same-origin by default. Loopback defaults belong to local/test configuration. The HTTP service must be unreachable directly from untrusted networks. Read ../DEPLOYMENT.md and ../NETWORK_CONFIGURATION.md.
+
+Before release verify the new partial unique meeting index, X01–X04, the two browser engines, data recovery and dependency support. No Git repository was present. Ignore rules were inspected but tracked-file exclusion and past commits cannot be certified. CI was edited locally and has not been run on GitHub. Nothing was published or provisioned.

@@ -1,0 +1,13 @@
+# MongoDB integrity
+Each fixture owns a fresh local instance. Tests use HTTP or browser actions for application writes. Database assertions use the driver or Mongoose reads. The restart fixture additionally flushes only its own instance before planned shutdown.
+
+- A01 submitted simultaneous registrations with case variants, received 200 and 409, counted one user, checked normalization, verified bcrypt comparison and re-read the changed avatar. Password values and hashes are excluded.
+- SM-03 counted two meetings in the baseline and one after repair. A06 received 201 and 200 for the same owner and request UUID. Distinct UUIDs can share a title. Conflicting reuse received 409. The partial unique hostId/clientRequestId index preserves existing meetings without IDs.
+- SM-06 reduced writes from one to zero on invalid arrays. A02 observed zero meeting records after invalid bodies. A04 checked capacity 4, created and ended states, history host and participant count against MongoDB.
+- M01 read a real meeting by its generated invitation. Three membership documents remained after leaving, one removed, each with leftAt. End time followed start time. The board contained revisions 1–4, requested color and thickness, text and eraser. Revision 5 cleared the board on the other browser. I06 separately checked the cleared snapshot and old epochs.
+- I04 verified duplicate suppression by reading history. M01 matched uploader and host IDs, size, encrypted disk objects and downloaded hashes, then verified zero remaining metadata rows after each delete.
+- R01 issued HTTP writes, stopped the Node child, checked one user and meeting, flushed the local database, restarted mongod and checked both counts again. A new Node child restored the same account session and one matching meeting ID.
+- R04.1–3 explain the earlier 401. Without an explicit flush, two of three pre-fix trials lost both records after immediate database termination. With journal acknowledgement enabled, all six post-fix trials across two runs recovered the account, meeting and history without manual flushing. See [SM-09](05_BUG_REGISTER.md). Disk failure, backup restoration, replica failover and power loss remain separate scenarios.
+- L01 verified 40 owned records before and after 182 history reads. These are limited invariants, not a global audit of all possible orphan relationships, migrations or multi-document failures.
+
+Schema fields are not all database-required. Validation relies partly on the application. Operational deployments should verify indexes after rollout and preserve the existing file key for older ciphertext.
