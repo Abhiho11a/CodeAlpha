@@ -1,0 +1,5 @@
+# Test environment
+
+Windows, Node 24.19.0, npm 12.1.0. Configured development ports are Vite 5183 and API 4083. Demo 4183 uses the local rs0 on 27018. The audit harness instead binds an ephemeral loopback port and creates a fresh MongoDB 8.0.12 replica set with a generated QA database. It never imports server/start.js or dotenv. Every run generates fresh signing material and credentials. No external API or production URI is used.
+
+Run npm ci, npm run build, npm test, npm run smoke and npm run qa. Browser runs use installed Chrome and Playwright Core's Firefox and WebKit binaries. Install missing engines using npx playwright-core install firefox webkit. Set QA_RUN to a short unique label to retain separate reports, and QA_ONLY to one suite for diagnosis. The default run executes all suites. The runner closes contexts, servers and databases in finally blocks. Keep qa-artifacts private. Production-mode tests use the Express static fallback and Secure cookies. The initial isolated build returned HTTP 200 for both SPA and health. Vite reported ignored Zod annotations and a separate temporary output directory.

@@ -1,0 +1,9 @@
+# TaskForge discovery
+
+The CodeAlpha Task 3 deliverable is a multi-user project manager. The required path goes from registration through group project and board creation to membership, assignment and discussion. Live updates and notifications are bonuses. No store, payment, social feed, upload, video meeting, OTP or external mail integration applies.
+
+The root npm lock covers React 19, Vite 7, React Router 7, TanStack Query, React Hook Form, Zod, Tailwind, dnd-kit, Recharts, Node 24, Express 5, Mongoose 9, Socket.IO 4, bcrypt and JWT. Entry points are client/src/main.jsx and server/start.js. server/app.js mounts /api/v1. server/controller.js resolves scoped IDs and wraps operations in transactions. server/models.js defines users, sessions, projects, memberships, invitations, boards, columns, tasks, comments, notifications and activity. See [database relationships](../DATABASE_DESIGN.md), [architecture](../HLD.md), [implementation](../LLD.md) and [role matrix](../RBAC_MATRIX.md).
+
+BrowserRouter guest views are /, /login and /register. Signed-in users there redirect to /dashboard. /invite/:id#secret stores the invitation in sessionStorage then redirects to login or /invitations. Private routes are /dashboard, /projects, /tasks, /invitations, /notifications, /settings and /projects/:id/:tab?. Tabs are board (default), overview, members, analytics, activity and settings. Board and task query parameters deep-link into the board. Unknown tabs and unmatched signed-in URLs have a missing page. Guest fallback redirects to login. No separate admin route exists. Controls depend on Owner, Manager, Member, author and assignee rights.
+
+[API contracts](../API_REFERENCE.md) and [live events](../REALTIME_ARCHITECTURE.md) document background flows. Socket connections use the session cookie, private rooms and project membership. Project changes invalidate cached queries. No localStorage usage found. Prior test reports served as reference only.
