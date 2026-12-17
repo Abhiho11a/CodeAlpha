@@ -1,0 +1,53 @@
+{
+  "name": "codealpha-shopsphere",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/scripts/dev.js",
+    "start": "node --env-file-if-exists=server/.env server/src/server.js",
+    "seed": "node --env-file-if-exists=server/.env server/scripts/seed.js",
+    "build": "vite build client",
+    "test": "vitest run",
+    "lint": "eslint client/src server tests playwright.config.js",
+    "client": "vite client",
+    "qa:e2e": "playwright test",
+    "qa:perf": "node tests/performance/run.js"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.9.2",
+    "@tanstack/react-query": "^5.108.7",
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^8.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.91.0",
+    "mongoose": "^9.13.4",
+    "pino": "^10.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.65.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.15.0",
+    "jsdom": "^27.4.0",
+    "mongodb-memory-server-core": "^12.0.0",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12"
+  }
+}

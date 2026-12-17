@@ -1,0 +1,2 @@
+# Request lifecycle
+Express limits and parses JSON, verifies origin and JWT, loads the current role and validates allowlisted fields. Controllers serialize service results. Cart writes use transactions. Checkout reads an existing user/key receipt before reading the basket, checks active categories and locks stock through conditional decrements. Insert and cart clearing commit together. MongoDB retries write conflicts. Cancellation writes the order and increments stock in one transaction. Terminal states have no outgoing edges.

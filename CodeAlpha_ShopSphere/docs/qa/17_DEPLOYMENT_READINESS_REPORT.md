@@ -1,0 +1,6 @@
+# Deployment checks
+The root lockfile supported a clean npm ci. The Vite production output is served from client/dist with a history fallback by the browser harness. E10 separately runs Vite with a dynamic local API proxy. The isolated benchmark starts server/src/server.js in production mode with a generated secret and a local database. It validates secure cookie flags and CORS on the HTTP response, then closes and reopens the listener and Mongoose connection.
+
+Before hosting, supply an external backed-up replica set, a strong JWT_SECRET, a complete HTTPS ORIGIN, and trusted proxy configuration. Set the actual Render hostname in netlify.toml. Use npm run seed -- --admin-only with bootstrap settings for first staff access. Development inventory must stay separate. Verify media rights and use your own assets for commerce.
+
+The browser runs use a locally served production frontend with the API in test cookie mode. No real HTTPS termination, Netlify rewrite, Render startup, Atlas allowlist, hosted workflow run or production user session was tested. A successful local build does not verify the deployment. CI now runs all three browser projects and the local bounded checks. See ../DEPLOYMENT.md.

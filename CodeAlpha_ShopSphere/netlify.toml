@@ -1,0 +1,14 @@
+[build]
+command = "npm run build"
+publish = "client/dist"
+[build.environment]
+NODE_VERSION = "24"
+[[redirects]]
+from = "/api/*"
+to = "https://replace-with-your-service.onrender.com/api/:splat"
+status = 200
+force = true
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200

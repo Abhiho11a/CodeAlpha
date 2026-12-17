@@ -1,0 +1,8 @@
+# Database integrity
+A01 checked a single normalized email after two simultaneous registrations, bcrypt verification and absence of passwordHash in JSON. A05 inspected unique indexes on User.email, Category.slug, Product.slug and sku, Cart.userId, Order.orderNumber and the Order userId/idempotencyKey pair. It dereferenced owner and product, checked creation time and confirmed a snapshot retained the original name after a rename.
+
+The API fixture ordered three units at 123456 paise. It rejected submitted pricing, persisted 370368 paise, cancelled once after confirmation and returned inventory to 10. The cancelled receipt survived a driver disconnect, 503 health check and reconnect. Replay returned the same receipt. An unrelated shopper received 404. A04 verified that category and product deactivation blocked checkout without a stock or order change.
+
+The original integration race submitted two last-unit checkouts and checked one 201, one 409, one order and zero remaining. Duplicate same-key requests returned one identity. Concurrent cancellations produced 200 and 409. A07 checks the first two increments and A09 compares two editor writes against a common version. E02 compares counts and each low-stock row with separate reads. E05 and E07 capture stale price and inventory decisions. E08 intentionally drops a successful HTTP response after persistence.
+
+See logs/final-api.jsonl and logs/final.jsonl under qa-artifacts, reports/final-vitest.json and reports/final-perf.json. The isolated listener restart reuses the same database and verifies an authenticated dashboard after reconnect. Replica failover, operating system restarts, backups and disaster recovery remain untested.

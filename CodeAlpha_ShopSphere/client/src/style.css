@@ -1,0 +1,522 @@
+@import "tailwindcss";
+@source "./";
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #172d29;
+  --green: #095e4d;
+  --line: #dce5e1;
+  line-height: 1.5;
+}
+body {
+  margin: 0;
+}
+nav,
+main,
+footer {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+header,
+.line {
+  border-bottom: 1px solid var(--line);
+}
+nav,
+.row,
+.line,
+.counter,
+.chips,
+.filters,
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+nav {
+  min-height: 82px;
+  gap: clamp(14px, 2.4vw, 36px);
+}
+a,
+button,
+.btn {
+  cursor: pointer;
+  font-weight: 600;
+}
+a:hover,
+.active {
+  color: #08795e;
+}
+nav a,
+.btn,
+button,
+.row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+nav a {
+  font-size: 15px;
+}
+.brand {
+  font-size: 24px;
+  letter-spacing: -1.2px;
+  font-weight: 800;
+  color: var(--green);
+}
+nav form {
+  margin: auto;
+  display: flex;
+  background: #f3f6f5;
+  border-radius: 30px;
+  flex: 1;
+  max-width: 460px;
+}
+nav input,
+nav button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 11px;
+}
+nav input {
+  padding-left: 0;
+}
+nav b,
+.badge {
+  background: var(--green);
+  color: white;
+  border-radius: 30px;
+  font-size: 12px;
+  padding: 2px 7px;
+}
+main {
+  padding: 32px 0 70px;
+  min-height: 75vh;
+}
+footer {
+  padding: 25px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: clamp(23px, 3vw, 30px);
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+p,
+del,
+small {
+  color: #536861;
+}
+small {
+  font-size: 13px;
+  font-weight: 600;
+}
+button,
+.btn {
+  justify-content: center;
+  border-radius: 30px;
+  background: var(--green);
+  padding: 11px 20px;
+  color: white;
+  font-size: 14px;
+  transition: 0.2s;
+}
+button:hover:not(:disabled),
+.btn:hover {
+  background: #143930;
+  color: white;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.hero {
+  background: linear-gradient(110deg, #e7f6ee, #b8e6d7);
+  border-radius: 26px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  overflow: hidden;
+  position: relative;
+}
+.copy {
+  padding: clamp(30px, 4.4vw, 60px) 0 clamp(30px, 4.4vw, 60px) 10%;
+  z-index: 1;
+}
+.copy small {
+  letter-spacing: 0.2em;
+  color: var(--green);
+  font-size: 11px;
+}
+.hero h1 {
+  font-size: clamp(46px, 5.5vw, 76px);
+  letter-spacing: -0.065em;
+  line-height: 1.02;
+  margin: 18px 0;
+}
+.hero em {
+  color: #087459;
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+.hero p {
+  max-width: 360px;
+  font-size: 17px;
+}
+.hero .btn {
+  margin-top: 26px;
+  padding: 15px 25px;
+  gap: 20px;
+}
+.feature {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.feature:before {
+  content: "";
+  position: absolute;
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff44;
+  box-shadow:
+    0 0 0 42px #ffffff24,
+    0 0 0 88px #ffffff19;
+}
+.feature > a {
+  position: absolute;
+  inset: 2% 8% 14%;
+}
+.feature img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 16px #204e4130);
+  transform: rotate(-12deg);
+}
+.slider {
+  position: absolute;
+  bottom: 5%;
+  font-size: 13px;
+}
+.slider button,
+.plain,
+.counter button,
+article button {
+  padding: 8px;
+  color: var(--green);
+  background: #edf6f2;
+}
+.slider button {
+  background: white;
+}
+.slider svg {
+  width: 17px;
+  height: 17px;
+}
+.section {
+  margin: 36px 0 20px;
+}
+.row {
+  justify-content: space-between;
+}
+.chips,
+.filters {
+  flex-wrap: wrap;
+  margin: 16px 0 24px;
+  gap: 10px;
+}
+.chips a,
+.chips button {
+  border-radius: 30px;
+  background: white;
+  color: var(--green);
+  border: 1px solid var(--line);
+  padding: 11px 20px;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 15px;
+}
+.chips a {
+  flex: auto;
+}
+.chips .selected,
+.chips a:hover {
+  background: var(--green);
+  color: white;
+}
+.cards,
+.split {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 20px;
+}
+.picture {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1.18;
+  background: #f4f6f5;
+  border-radius: 18px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.picture img {
+  width: 84%;
+  height: 84%;
+  position: absolute;
+  object-fit: contain;
+  transition: 0.3s;
+}
+.picture:hover img {
+  transform: scale(1.07);
+}
+article:nth-child(4n + 2) .picture {
+  background: #faf5ef;
+}
+article:nth-child(4n + 3) .picture {
+  background: #eff4fa;
+}
+.badge {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  background: white;
+  color: #08614e;
+}
+article {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+article h3 {
+  margin: 6px 0;
+}
+article p {
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+article .row {
+  margin-top: auto;
+  gap: 5px;
+}
+article button {
+  padding: 9px 13px;
+}
+del {
+  font-size: 13px;
+  font-weight: 400;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 34px);
+  overflow-wrap: anywhere;
+}
+.narrow {
+  max-width: 480px;
+  margin: 24px auto;
+}
+.split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 4vw;
+}
+.line {
+  padding: 15px 0;
+  overflow-wrap: anywhere;
+}
+.counter {
+  width: fit-content;
+}
+.plain {
+  padding: 9px 14px;
+}
+label {
+  font-size: 14px;
+  font-weight: 600;
+}
+input,
+select {
+  width: 100%;
+  border: 1px solid #b4c8c0;
+  padding: 11px;
+  border-radius: 10px;
+  min-width: 0;
+  font-weight: 400;
+}
+.stack > div > label + input,
+label input,
+label select {
+  margin-top: 6px;
+}
+.filters input {
+  width: 105px;
+}
+.filters select {
+  width: auto;
+}
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #122f28;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 16px;
+  z-index: 5;
+}
+[role="alert"] {
+  color: #a02522;
+}
+.skeleton {
+  height: 300px;
+  background: #edf4ef;
+  border-radius: 20px;
+  animation: pulse 1s infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desktop {
+    display: none;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+  .slider {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .chips a {
+    padding: 9px 14px;
+  }
+}
+@media (max-width: 680px) {
+  nav {
+    flex-wrap: wrap;
+    padding: 14px 0;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand svg {
+    width: 23px;
+  }
+  nav form {
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  nav a {
+    font-size: 13px;
+    gap: 3px;
+  }
+  main {
+    padding-top: 16px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .copy {
+    padding: 26px 22px 0;
+  }
+  .hero h1 {
+    font-size: 43px;
+    margin: 12px 0;
+  }
+  .hero .btn {
+    margin-top: 15px;
+    padding: 11px 17px;
+  }
+  .feature {
+    height: 245px;
+  }
+  .feature:before {
+    width: 230px;
+  }
+  .feature > a {
+    bottom: 19%;
+  }
+  .cards {
+    gap: 22px 12px;
+  }
+  article .row {
+    flex-wrap: wrap;
+  }
+  article h3 {
+    font-size: 16px;
+  }
+  .chips {
+    gap: 6px;
+  }
+  .chips a {
+    font-size: 13px;
+  }
+  .line {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .line img {
+    width: 44px;
+  }
+  .section {
+    margin: 25px 0 14px;
+  }
+  .row a {
+    font-size: 13px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .badge {
+    left: 6px;
+    top: 6px;
+  }
+  .toast {
+    width: 85%;
+  }
+}
+
+/* Keep the full INR amount together on narrow checkout and receipt rows. */
+.line > strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.line > .grow {
+  min-width: 0;
+}
+nav a {
+  min-height: 32px;
+}

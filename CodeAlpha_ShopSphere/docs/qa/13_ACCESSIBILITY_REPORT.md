@@ -1,0 +1,4 @@
+# Accessibility
+Axe ran on 15 Chromium route states after the size sweep at the final 1920 px width. Rules selected were wcag2a, wcag2aa, wcag21a, wcag21aa and wcag22aa. The initial scan reported a label-content-name mismatch on all 15 views. The final scan reported zero violations within these rule sets. Individual rule pass counts and targets are in qa-artifacts/logs/extended.jsonl and final.jsonl.
+
+E03 traverses focus using Tab and submits search with Enter. E01 verifies stable labels while correcting invalid checkout fields. E09 checks mismatch messaging. E03 exercises acceptance and dismissal of the native cart confirmation. Native confirmation focus trapping, full keyboard-only commerce, assistive technology, high contrast, zoom and all WCAG success criteria were not manually assessed. This is not a WCAG certification.

@@ -1,0 +1,4 @@
+# Responsive verification
+Chromium E04 visited home, sign-in, registration, shop, product, profile, cart, checkout, confirmation, history, receipt, dashboard, product editor, category editor and staff orders. Each was resized to 360×800, 390×844, 768×1024, 1024×768, 1280×720, 1440×900 and 1920×1080. All 105 observations passed the final width check, image decoding, 24 CSS pixel minimum dimensions for visible button/input/select boxes and single-line amount checks. The test also checks screen-specific content before resizing.
+
+The initial width check missed B08. Visual inspection exposed a wrapped amount. The revised test checks actual line height. Compare qa-artifacts/screenshots/repair-cart360.png and final-cart360.png. See final-home360.png through final-home1920.png and logs/final.jsonl. This is browser viewport coverage. Real touch, mobile keyboard occlusion, orientation transitions, zoom, every possible overlap and physical devices remain unverified.

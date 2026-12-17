@@ -1,0 +1,4 @@
+# QA progress
+16 December 2026. Clean base 72ca250 inspected. Disposable replica sets only. Prior reports are historical. Next run baseline, browser fixtures, persistence checks and remediation. Raw evidence stays in qa-artifacts.
+Baseline Vitest 7/7. See baseline, extended, risk and before logs. Confirmed stale quote, stale admin stock, second-tab logout, offline pause, unstable label, mismatched navigation names and empty PATCH. First rerun fixed six. Offline recovery required refetching both failed queries. Windows DLL preflight under investigation. Performance baseline captured with 1,000 products.
+Final 16 December 2026. Completed the full regression after B01–B09. 17 Vitest and 11 browser passes, 1 blocked WebKit launch. Lint, build, clean install, audit and local load checks succeeded. See 18_FINAL_QA_REPORT.md for verdict and 16 for evidence. Outstanding compatibility step is to run the WebKit project on a compatible host. No deployment.
