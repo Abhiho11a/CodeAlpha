@@ -1,5 +1,3 @@
-> **Follow-up verification** — The earlier totals below reflect the original run. After the journal fix for SM-09, all 20 Vitest tests and both original E2E tests passed. The extended run passed 15 of 18, including S02 keyboard navigation. M02 failed when the incoming video byte count stayed at 1,602,834 across a sampling interval. The cause remains open. Firefox and WebKit could not launch. Release remains blocked.
-
 # SyncMeet · final QA report · 17 December 2026
 
 **BLOCKED — EXTERNAL VERIFICATION REQUIRED**
@@ -85,4 +83,3 @@ Use the [runbook](06_TEST_PLAN.md) and [regression notes](16_REGRESSION_TEST_REP
 |Total|85/100|Engineering assessment, independent of release acceptance|
 
 The score does not establish release readiness. Mandatory real-world verification remains open.
-

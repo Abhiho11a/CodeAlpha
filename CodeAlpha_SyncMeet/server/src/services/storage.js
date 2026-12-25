@@ -7,6 +7,7 @@ import {
   GetObjectCommand,
   DeleteObjectCommand,
 } from '@aws-sdk/client-s3'
+import { getStore } from '@netlify/blobs'
 import { env } from '../config/env.js'
 import { check } from '../utils/errors.js'
 const Bucket = env.S3_BUCKET
@@ -18,6 +19,8 @@ const remote =
   })
 const key = Buffer.from(env.FILE_KEY, 'hex')
 const dir = () => resolve(env.STORAGE_DIR || '.private/files')
+const blobs = () => getStore('syncmeet-files')
+const useBlobs = () => !remote && env.STORAGE_DRIVER === 'netlify-blobs'
 function address(Key) {
   check(/^[0-9a-f]{48}$/.test(Key))
   return { Bucket, Key }
@@ -30,6 +33,7 @@ export async function store(data) {
   const Body = Buffer.concat([cipher.update(data), cipher.final()])
   if (remote)
     await remote.send(new PutObjectCommand({ ...address(storageKey), Body }))
+  else if (useBlobs()) await blobs().set(storageKey, Body)
   else {
     await mkdir(dir(), { recursive: true, mode: 0o700 })
     await writeFile(resolve(dir(), storageKey), Body, {
@@ -50,11 +54,16 @@ export async function retrieve({
   encryptionMetadata: { iv, tag },
 }) {
   const location = address(storageKey)
-  const bytes = remote
-    ? await (
-        await remote.send(new GetObjectCommand(location))
-      ).Body.transformToByteArray()
-    : await readFile(resolve(dir(), storageKey))
+  let bytes
+  if (remote)
+    bytes = await (
+      await remote.send(new GetObjectCommand(location))
+    ).Body.transformToByteArray()
+  else if (useBlobs()) {
+    const data = await blobs().get(storageKey, { type: 'arrayBuffer' })
+    check(data, 404, 'File expired or missing')
+    bytes = new Uint8Array(data)
+  } else bytes = await readFile(resolve(dir(), storageKey))
   const decipher = createDecipheriv('aes-256-gcm', key, Buffer.from(iv, 'hex'))
   decipher.setAAD(Buffer.from(storageKey))
   decipher.setAuthTag(Buffer.from(tag, 'hex'))
@@ -63,5 +72,6 @@ export async function retrieve({
 export async function erase(storageKey) {
   const location = address(storageKey)
   if (remote) await remote.send(new DeleteObjectCommand(location))
+  else if (useBlobs()) await blobs().delete(storageKey)
   else await rm(resolve(dir(), storageKey), { force: true })
 }

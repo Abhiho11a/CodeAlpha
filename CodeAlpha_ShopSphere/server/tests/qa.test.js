@@ -1,10 +1,10 @@
-import { it, beforeAll, afterAll, expect } from "vitest";
+﻿import { it, beforeAll, afterAll, expect } from "vitest";
 import { randomUUID } from "node:crypto";
 import { appendFileSync, mkdirSync } from "node:fs";
 import request from "supertest";
 import mongoose from "mongoose";
 import jwt from "jsonwebtoken";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import app from "../src/app.js";
 import { database } from "../scripts/db.js";
 import {
@@ -92,7 +92,7 @@ beforeAll(async () => {
     description: "Desk speakers",
   });
   product = await call(staff, "post", "products", 201, {
-    name: "Café Speaker 🎧",
+    name: "CafÃ© Speaker ðŸŽ§",
     description: "Compact sound",
     categoryId: cat._id,
     sku: "QA-1",
@@ -129,13 +129,13 @@ it("A01 health, cookies, profile and normalized single registration", async () =
   );
   expect(user).not.toHaveProperty("passwordHash");
   const edited = await call(alice, "patch", "auth/me", 200, {
-    name: " Asha ✨ ",
+    name: " Asha âœ¨ ",
     addresses: ["Demo Street"],
     phone: "9000000002",
     role: "admin",
   });
   expect(edited.role).toBe("customer");
-  expect((await call(alice, "get", "auth/me", 200)).name).toBe("Asha ✨");
+  expect((await call(alice, "get", "auth/me", 200)).name).toBe("Asha âœ¨");
   expect((await call(bob, "get", "auth/me", 200)).name).toBe(b.name);
 });
 it("A02 validation, session expiry and origin boundaries", async () => {
@@ -249,7 +249,7 @@ it("A04 filters, types, references, visibility and atomic rejection", async () =
       await call(
         guest,
         "get",
-        "products?q=" + encodeURIComponent("Café") + "&sort=high",
+        "products?q=" + encodeURIComponent("CafÃ©") + "&sort=high",
         200,
       )
     ).total,

@@ -1,4 +1,4 @@
-import bcrypt from "bcrypt";
+﻿import bcrypt from "bcryptjs";
 import { User } from "../models/index.js";
 import { credentials, registration } from "../validators/auth.js";
 import { issue, cookie } from "../middleware/auth.js";

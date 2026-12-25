@@ -4,7 +4,7 @@ import { env, prod } from '../config/env.js'
 import { check } from '../utils/errors.js'
 export const cookie = {
   httpOnly: true,
-  sameSite: 'lax',
+  sameSite: env.CROSS_SITE === 'true' ? 'none' : 'lax',
   secure: prod,
   path: '/',
 }

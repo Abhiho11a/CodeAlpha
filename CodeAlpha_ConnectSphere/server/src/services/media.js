@@ -3,8 +3,11 @@ import sharp from "sharp";
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile, unlink } from "node:fs/promises";
 import { v2 as cloud } from "cloudinary";
+import { getStore } from "@netlify/blobs";
 import "../config/env.js";
 import { check } from "../utils/page.js";
+const blobStore = () => getStore("uploads");
+const useBlobs = () => process.env.STORAGE_DRIVER === "netlify-blobs";
 export const upload = multer({
   limits: { fileSize: 5 * 1024 * 1024, files: 2, fields: 4 },
 });
@@ -41,15 +44,23 @@ export async function save(file) {
         )
         .end(data),
     );
+  if (useBlobs()) {
+    await blobStore().set(id + ".webp", data);
+    return "/uploads/" + id + ".webp";
+  }
   await mkdir("uploads", { recursive: true });
   await writeFile("uploads/" + id + ".webp", data);
   return "/uploads/" + id + ".webp";
 }
 export async function discard(path) {
   if (!path) return;
-  if (/^\/uploads\/[a-f0-9-]{36}\.webp$/.test(path))
-    await unlink("." + path).catch(() => {});
-  else if (path.startsWith("https://res.cloudinary.com/"))
+  if (/^\/uploads\/[a-f0-9-]{36}\.webp$/.test(path)) {
+    if (useBlobs())
+      await blobStore()
+        .delete(path.split("/").pop())
+        .catch(() => {});
+    else await unlink("." + path).catch(() => {});
+  } else if (path.startsWith("https://res.cloudinary.com/"))
     await cloud.uploader
       .destroy(path.split("/").pop().split(".")[0])
       .catch(() => {});

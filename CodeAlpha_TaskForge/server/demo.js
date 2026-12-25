@@ -1,4 +1,4 @@
-import bcrypt from 'bcrypt'
+﻿import bcrypt from 'bcryptjs'
 import mongoose from 'mongoose'
 import {
   User,
@@ -142,14 +142,14 @@ export async function seed(secret) {
           type: 'assignment',
           actorId: ownerId,
           recipientId: assigneeId,
-          message: 'Assigned to you · ' + title,
+          message: 'Assigned to you Â· ' + title,
         })
         const row = await Comment.create({
           taskId: t.id,
           projectId,
           authorId: ownerId,
           author: owner.name,
-          content: 'Can we review “' + title + '” at the next team check-in?',
+          content: 'Can we review â€œ' + title + 'â€ at the next team check-in?',
         })
         await log('comment:created', row, { taskId: t.id })
       }

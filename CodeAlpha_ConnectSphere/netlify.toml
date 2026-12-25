@@ -5,6 +5,7 @@ publish = "client/dist"
 [build.environment]
 NODE_VERSION = "24"
 
+# SPA fallback
 [[redirects]]
 from = "/*"
 to = "/index.html"

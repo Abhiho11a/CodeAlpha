@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-import bcrypt from "bcrypt";
+﻿import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
 import products from "./products.json" with { type: "json" };
 import { User, Product, Category, connect } from "../src/models/index.js";
 import { login } from "../src/validators/index.js";
@@ -63,7 +63,7 @@ export async function seed(demo = true) {
         description: p.description,
         specifications: [p.brand, name, p.category.replaceAll("-", " "), sku]
           .filter(Boolean)
-          .join(" · "),
+          .join(" Â· "),
         stock: i === 3 ? 0 : (i % 8) + 3,
         images: p.images.map(
           (_, j) => "/images/" + n + "-" + (j + 1) + ".webp",

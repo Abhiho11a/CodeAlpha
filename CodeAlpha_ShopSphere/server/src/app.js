@@ -36,16 +36,6 @@ app.use((req, res, next) => {
   next();
 });
 app.use("/api/v1", express.json({ limit: "32kb" }), cookieParser(), api);
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static("client/dist"));
-  app.get(
-    /^(?!\/(?:api|uploads|assets|socket\.io)(?:\/|$)).*/,
-    (req, res, next) => {
-      if (!req.accepts("html")) return next();
-      res.sendFile("client/dist/index.html", { root: process.cwd() });
-    },
-  );
-}
 app.use((req, res) => res.status(404).json({ error: "Not found" }));
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);
@@ -56,9 +46,11 @@ app.use((err, req, res, next) => {
         .join(", "),
     });
   if (err.name === "VersionError")
-    return res.status(409).json({
-      error: "Record changed. Reopen the editor to see the latest values.",
-    });
+    return res
+      .status(409)
+      .json({
+        error: "Record changed. Reopen the editor to see the latest values.",
+      });
   if (err.code === 11000)
     return res.status(409).json({ error: "Email, name or SKU already in use" });
   const status = err.status || 500;

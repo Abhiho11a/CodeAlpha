@@ -8,3 +8,6 @@ coverage/
 CodeAlpha_TaskForge.zip
 CodeAlpha_TaskForge_QA.zip
 qa-artifacts/
+
+# Local Netlify folder
+.netlify

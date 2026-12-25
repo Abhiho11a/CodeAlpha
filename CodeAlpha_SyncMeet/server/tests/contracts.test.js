@@ -1,7 +1,7 @@
-import { it, expect, beforeAll, afterAll, vi } from 'vitest'
+﻿import { it, expect, beforeAll, afterAll, vi } from 'vitest'
 import { MongoMemoryServer } from 'mongodb-memory-server'
 import mongoose from 'mongoose'
-import bcrypt from 'bcrypt'
+import bcrypt from 'bcryptjs'
 import request from 'supertest'
 import { once } from 'node:events'
 import { createServer } from 'node:http'
@@ -64,9 +64,9 @@ it('A01 racing registrations create one normalized hashed identity', async () =>
   expect((await call('get', '/health')).body.ok).toBe(true)
   expect((await call('get', '/auth/me')).body.email).toBe(identity.email)
   expect(
-    (await call('patch', '/auth/me', { name: 'Éloïse', avatar: 'mint' })).body
+    (await call('patch', '/auth/me', { name: 'Ã‰loÃ¯se', avatar: 'mint' })).body
       .name,
-  ).toBe('Éloïse')
+  ).toBe('Ã‰loÃ¯se')
   expect((await User.findById(user.id)).avatar).toBe('mint')
 })
 it('A02 sessions, validation, response headers and boundaries', async () => {
@@ -99,7 +99,7 @@ it('A02 sessions, validation, response headers and boundaries', async () => {
     {},
     { ...identity, password: 'short' },
     { ...identity, email: 'no' },
-    { ...identity, password: '🙂'.repeat(20) },
+    { ...identity, password: 'ðŸ™‚'.repeat(20) },
   ])
     await call('post', '/auth/register', body).expect(400)
   await call('post', '/auth/login', {
@@ -194,7 +194,7 @@ it('A04 room preflight, live seat, persistence and API history agree', async () 
     await mongoose.connection.db.collection('participants').countDocuments(),
   )
   expect(row.hostId).toBe(user.id)
-  expect(row.hostName).toBe('Éloïse')
+  expect(row.hostName).toBe('Ã‰loÃ¯se')
   expect((await Meeting.findById(m._id)).status).toBe('ended')
   await call('post', '/auth/logout', {}).expect(204)
   await call('get', '/auth/me').expect(401)

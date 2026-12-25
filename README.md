@@ -15,18 +15,19 @@ Use Node.js 24. Open one project folder and run `npm ci`. Follow its README to c
 
 ## Deploy four demo services
 
-[Deploy with Render](https://render.com/deploy?repo=https://github.com/Abhiho11a/CodeAlpha) using the **root** [Blueprint](render.yaml). The nested deployment examples are for standalone setups. The root Blueprint builds one web service per folder, each serving the React site and API at the same origin. Render supplies the public URL at runtime. The four service definitions request the free plan. Review availability and any external provider costs before provisioning.
+Each app is deployed separately from this monorepo, with its React frontend on Netlify and its Express API on Render. Both services point at the matching subfolder (`CodeAlpha_ShopSphere`, `CodeAlpha_ConnectSphere`, `CodeAlpha_TaskForge`, `CodeAlpha_SyncMeet`) and are built from the repository, with no CLI deployment.
 
-1. Connect this repository to Render and select the root render.yaml on main. Review all four service names.
-2. Supply MongoDB URIs in the Render dashboard. Give each app a different database name and a separate database user restricted to that database. Use a replica set for ShopSphere checkout. Allow the selected Render region's outbound addresses in your database network settings.
-3. Enter the service-specific settings below privately. Keep secrets out of commits and client builds. The Blueprint generates a different JWT secret for each app.
-4. After deployment, open each service URL and its `/api/v1/health` endpoint. Check sign-in, browser refresh, uploads and live updates. Verify SyncMeet from two networks before sharing its URL.
+1. In MongoDB Atlas, allow Render's outbound connections in Network Access and keep the separate database user/URI for each app.
+2. On Render, create one free Node Web Service per folder using the root directory, `npm ci --omit=dev` build command and `npm start` / `npm run server` start command from the table in [render.yaml](render.yaml). Set health check path `/api/v1/health`. The root Blueprint can provision the same four services.
+3. Supply MongoDB URIs and service-specific settings privately in the Render dashboard. Keep secrets out of commits and client builds.
+4. On Netlify, connect each of the four sites to this repository, set its base directory to the matching subfolder, build with `npm run build` and publish `client/dist`. Set `VITE_API_URL` for ConnectSphere and `VITE_API_ORIGIN` for TaskForge and SyncMeet to their Render service origin. ShopSphere proxies `/api/*` to its Render service through `CodeAlpha_ShopSphere/netlify.toml`.
+5. Verify each Render `/api/v1/health` endpoint and each Netlify URL. Check sign-in, browser refresh, uploads and live updates. Verify SyncMeet from two networks before sharing its URL.
 
 |Service|Private settings and setup|
 |---|---|
-|ShopSphere|MONGODB_URI. Provision an administrator once using the project's admin-only seed command with private ADMIN_EMAIL and ADMIN_PASSWORD settings. Populate the catalogue through the admin UI.|
-|ConnectSphere|MONGODB_URI and CLOUDINARY_URL for persistent image uploads.|
-|TaskForge|MONGO_URI. Create an account and start a project.|
-|SyncMeet|MONGO_URI, FILE_KEY (64 random hexadecimal characters, retained across deployments), S3_BUCKET, AWS_REGION, AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY scoped to private file storage. Configure STUN_URLS, TURN_URLS and TURN_SECRET for cross-network calls as described in the [network guide](CodeAlpha_SyncMeet/docs/NETWORK_CONFIGURATION.md).|
+|ShopSphere|Render: `MONGODB_URI`, `ORIGIN` (Netlify URL). Netlify proxies `/api/*` to Render so cookies stay first-party. Seed the catalogue/admin separately as described in the project README.|
+|ConnectSphere|Render: `MONGODB_URI`, `CLIENT_ORIGIN` (Netlify URL), `CROSS_SITE=true`, `TRUST_PROXY=1`; `CLOUDINARY_URL` for persistent uploads. Netlify: `VITE_API_URL` (Render URL).|
+|TaskForge|Render: `MONGO_URI`, `CLIENT_ORIGIN` (Netlify URL), `CROSS_SITE=true`, `PROXY_HOPS=1`. Netlify: `VITE_API_ORIGIN` (Render URL).|
+|SyncMeet|Render: `MONGO_URI`, `ORIGIN` (Netlify URL), `CROSS_SITE=true`, `FILE_KEY` (64 hexadecimal characters kept stable), optional S3 settings for persistent files and TURN settings for cross-network calls. Netlify: `VITE_API_ORIGIN` (Render URL).|
 
-These are demo settings. Free instances can sleep and restart. A restart interrupts active calls. For reliable calls use one persistent SyncMeet instance with a configured relay. See [Render's free service limits](https://render.com/docs/free) and [Blueprint reference](https://render.com/docs/blueprint-spec). The files here describe deployment configuration and do not imply that live sites have been provisioned.
+These are demo settings. Free Render instances sleep after idle and local disk storage is ephemeral. Use Cloudinary for ConnectSphere uploads and S3 for SyncMeet files if uploads must survive restarts. Cross-site sign-in cookies for ConnectSphere, TaskForge and SyncMeet require a browser that accepts third-party cookies; ShopSphere's Netlify proxy keeps auth first-party. See [Render's free service limits](https://render.com/docs/free) and [Blueprint reference](https://render.com/docs/blueprint-spec).

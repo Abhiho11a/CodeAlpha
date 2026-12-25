@@ -1,4 +1,4 @@
-import { connect } from "../src/config/db.js";
+﻿import { connect } from "../src/config/db.js";
 import {
   User,
   Post,
@@ -9,7 +9,7 @@ import {
 } from "../src/models/index.js";
 import { randomBytes, createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 if (
   process.env.NODE_ENV === "production" ||
   (process.env.MONGODB_URI && process.env.ALLOW_DEMO_SEED !== "yes")
@@ -40,7 +40,7 @@ const stories = [
     "Trail runner",
     "The east loop is open again after the rain.",
     "First 10K without stopping today!",
-    "Packing dates and almonds for tomorrow’s long run.",
+    "Packing dates and almonds for tomorrowâ€™s long run.",
     "Sunrise at the reservoir was worth the early alarm.",
   ],
   [
@@ -87,7 +87,7 @@ const stories = [
     "Sam Reed",
     "Jazz guitarist",
     "Learned my first full solo by ear.",
-    "Open jam at the café starts at seven.",
+    "Open jam at the cafÃ© starts at seven.",
     "Switching to lighter strings for a few weeks.",
     "Recorded a duet with my brother today.",
   ],
@@ -120,7 +120,7 @@ const stories = [
     "Woodworker",
     "The desk is sanded and ready for oil.",
     "Made a stool from a single offcut.",
-    "Restored my grandfather’s old workbench.",
+    "Restored my grandfatherâ€™s old workbench.",
     "Trying maple for the next set of shelves.",
   ],
   [
@@ -173,7 +173,7 @@ try {
         $setOnInsert: {
           username,
           displayName,
-          bio: bio + " · Fictional demo account",
+          bio: bio + " Â· Fictional demo account",
           createdAt: date(900 + i),
         },
       },
@@ -212,7 +212,7 @@ try {
           content: [
             "Would love to see a photo!",
             "Thanks for sharing this update.",
-            "Let’s talk about this over coffee.",
+            "Letâ€™s talk about this over coffee.",
             "Looking forward to your next update.",
           ][(k + i) % 4],
           createdAt,
@@ -236,7 +236,7 @@ try {
   for (const m of [User, Post, Like, Comment, Follow, Notification])
     console.log(m.modelName, await m.countDocuments());
   console.log(
-    "Fictional account demo_mira@example.test · password from DEMO_PASSWORD in .env",
+    "Fictional account demo_mira@example.test Â· password from DEMO_PASSWORD in .env",
   );
 } finally {
   await stop();

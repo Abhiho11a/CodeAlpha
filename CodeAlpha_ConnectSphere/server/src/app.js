@@ -9,20 +9,14 @@ import multer from "multer";
 import { api } from "./routes/index.js";
 import { origin } from "./config/env.js";
 import { sockets } from "./sockets/index.js";
+import { getStore } from "@netlify/blobs";
 export const app = express(),
   server = createServer(app),
   log = pino();
 app.locals.io = sockets(server);
 if (process.env.TRUST_PROXY === "1") app.set("trust proxy", 1);
 app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        imgSrc: ["'self'", "data:", "blob:", "https://res.cloudinary.com"],
-      },
-    },
-    crossOriginResourcePolicy: { policy: "cross-origin" },
-  }),
+  helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }),
   cors({ origin, credentials: true }),
 );
 app.use((req, res, next) => {
@@ -34,18 +28,30 @@ app.use((req, res, next) => {
     return res.status(403).json({ error: "Request origin or header rejected" });
   next();
 });
+app.get("/uploads/:file", async (req, res, next) => {
+  if (
+    process.env.STORAGE_DRIVER !== "netlify-blobs" ||
+    process.env.CLOUDINARY_URL
+  )
+    return next();
+  const name = req.params.file;
+  if (!/^[a-f0-9-]{36}\.webp$/.test(name))
+    return res.status(404).json({ error: "Route not found" });
+  try {
+    const data = await getStore("uploads").get(name, {
+      type: "arrayBuffer",
+    });
+    if (!data) return res.status(404).json({ error: "Route not found" });
+    res
+      .set("Cache-Control", "public, max-age=31536000, immutable")
+      .type("image/webp")
+      .send(Buffer.from(data));
+  } catch (err) {
+    next(err);
+  }
+});
 app.use("/uploads", express.static("uploads", { index: false }));
 app.use("/api/v1", cookieParser(), express.json({ limit: "32kb" }), api);
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static("client/dist"));
-  app.get(
-    /^(?!\/(?:api|uploads|assets|socket\.io)(?:\/|$)).*/,
-    (req, res, next) => {
-      if (!req.accepts("html")) return next();
-      res.sendFile("client/dist/index.html", { root: process.cwd() });
-    },
-  );
-}
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));
 app.use((err, req, res, next) => {
   if (res.headersSent) return next(err);

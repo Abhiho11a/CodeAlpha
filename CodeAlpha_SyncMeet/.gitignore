@@ -7,3 +7,6 @@ playwright-report/
 *.log
 .cache/
 qa-artifacts/
+
+# Local Netlify folder
+.netlify

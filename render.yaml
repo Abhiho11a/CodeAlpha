@@ -3,93 +3,103 @@ services:
     name: abhiho11a-shopsphere
     runtime: node
     plan: free
+    region: singapore
     rootDir: CodeAlpha_ShopSphere
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: ORIGIN="$RENDER_EXTERNAL_URL" npm start
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_VERSION
-        value: "24.19.0"
+        value: "24"
       - key: NODE_ENV
         value: production
-      - key: MONGOMS_DISABLE_POSTINSTALL
-        value: "1"
-      - key: JWT_SECRET
-        generateValue: true
+      - key: ORIGIN
+        value: https://codealpha-shopsphere.netlify.app
       - key: MONGODB_URI
         sync: false
+      - key: JWT_SECRET
+        generateValue: true
       - key: TRUST_PROXY_HOPS
         value: "1"
   - type: web
     name: abhiho11a-connectsphere
     runtime: node
     plan: free
+    region: singapore
     rootDir: CodeAlpha_ConnectSphere
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: CLIENT_ORIGIN="$RENDER_EXTERNAL_URL" npm run server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run server
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_VERSION
-        value: "24.19.0"
+        value: "24"
       - key: NODE_ENV
         value: production
-      - key: MONGOMS_DISABLE_POSTINSTALL
-        value: "1"
-      - key: JWT_SECRET
-        generateValue: true
-      - key: MONGODB_URI
-        sync: false
+      - key: CLIENT_ORIGIN
+        value: https://codealpha-connectsphere.netlify.app
+      - key: CROSS_SITE
+        value: "true"
       - key: TRUST_PROXY
         value: "1"
-      - key: CLOUDINARY_URL
+      - key: MONGODB_URI
         sync: false
+      - key: JWT_SECRET
+        generateValue: true
   - type: web
     name: abhiho11a-taskforge
     runtime: node
     plan: free
+    region: singapore
     rootDir: CodeAlpha_TaskForge
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: CLIENT_ORIGIN="$RENDER_EXTERNAL_URL" npm start
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_VERSION
-        value: "24.19.0"
+        value: "24"
       - key: NODE_ENV
         value: production
-      - key: MONGOMS_DISABLE_POSTINSTALL
-        value: "1"
-      - key: JWT_SECRET
-        generateValue: true
-      - key: MONGO_URI
-        sync: false
+      - key: CLIENT_ORIGIN
+        value: https://codealpha-taskforge.netlify.app
+      - key: CROSS_SITE
+        value: "true"
       - key: PROXY_HOPS
         value: "1"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
   - type: web
     name: abhiho11a-syncmeet
     runtime: node
     plan: free
+    region: singapore
     rootDir: CodeAlpha_SyncMeet
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: ORIGIN="$RENDER_EXTERNAL_URL" npm start
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_VERSION
-        value: "24.19.0"
+        value: "24"
       - key: NODE_ENV
         value: production
-      - key: MONGOMS_DISABLE_POSTINSTALL
-        value: "1"
-      - key: JWT_SECRET
-        generateValue: true
+      - key: ORIGIN
+        value: https://codealpha-syncmeet.netlify.app
+      - key: CROSS_SITE
+        value: "true"
       - key: MONGO_URI
         sync: false
+      - key: JWT_SECRET
+        generateValue: true
       - key: FILE_KEY
         sync: false
-      - key: S3_BUCKET
-        sync: false
-      - key: AWS_REGION
-        sync: false
-      - key: AWS_ACCESS_KEY_ID
-        sync: false
-      - key: AWS_SECRET_ACCESS_KEY
-        sync: false
+      - key: STUN_URLS
+        value: stun:stun.l.google.com:19302
+      - key: MAX_MB
+        value: "10"
+      - key: ROOM_MB
+        value: "50"
+      - key: RETENTION_HOURS
+        value: "24"
+      - key: STORAGE_DIR
+        value: .private/files

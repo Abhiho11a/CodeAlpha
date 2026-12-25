@@ -2,6 +2,8 @@ services:
   - type: web
     name: connectsphere-api
     runtime: node
+    plan: free
+    region: singapore
     buildCommand: npm ci --omit=dev
     startCommand: npm run server
     healthCheckPath: /api/v1/health
@@ -11,10 +13,14 @@ services:
       - key: NODE_ENV
         value: production
       - key: JWT_SECRET
-        generateValue: true
+        sync: false
       - key: MONGODB_URI
         sync: false
       - key: CLIENT_ORIGIN
         sync: false
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CROSS_SITE
+        value: "true"
       - key: CLOUDINARY_URL
         sync: false

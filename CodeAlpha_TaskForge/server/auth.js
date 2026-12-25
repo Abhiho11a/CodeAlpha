@@ -1,4 +1,4 @@
-import bcrypt from 'bcrypt'
+﻿import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import { rateLimit } from 'express-rate-limit'
 import { z } from 'zod'
@@ -27,7 +27,7 @@ export function authRoutes(api, io) {
   const limit = rateLimit({ windowMs: 900000, limit: 40 })
   const options = {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: process.env.CROSS_SITE === 'true' ? 'none' : 'lax',
     secure: process.env.NODE_ENV === 'production',
     path: '/',
   }

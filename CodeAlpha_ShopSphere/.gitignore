@@ -7,3 +7,6 @@ coverage/
 .env.local
 
 qa-artifacts/
+
+# Local Netlify folder
+.netlify

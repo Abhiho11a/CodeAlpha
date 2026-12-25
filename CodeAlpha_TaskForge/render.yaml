@@ -2,6 +2,8 @@ services:
   - type: web
     name: codealpha-taskforge
     runtime: node
+    plan: free
+    region: singapore
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/v1/health
@@ -11,10 +13,12 @@ services:
       - key: NODE_ENV
         value: production
       - key: JWT_SECRET
-        generateValue: true
+        sync: false
       - key: MONGO_URI
         sync: false
       - key: CLIENT_ORIGIN
         sync: false
       - key: PROXY_HOPS
         value: "1"
+      - key: CROSS_SITE
+        value: "true"

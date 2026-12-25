@@ -1,13 +1,18 @@
-[build]
+﻿[build]
 command = "npm run build"
 publish = "client/dist"
+
 [build.environment]
 NODE_VERSION = "24"
+
+# Proxy API calls to the Render backend (replace with your Render URL).
 [[redirects]]
 from = "/api/*"
-to = "https://replace-with-your-service.onrender.com/api/:splat"
+to = "https://abhiho11a-shopsphere.onrender.com/api/:splat"
 status = 200
 force = true
+
+# SPA fallback
 [[redirects]]
 from = "/*"
 to = "/index.html"

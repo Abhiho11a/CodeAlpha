@@ -5,3 +5,6 @@ dist/
 uploads/
 coverage/
 *.log
+
+# Local Netlify folder
+.netlify
