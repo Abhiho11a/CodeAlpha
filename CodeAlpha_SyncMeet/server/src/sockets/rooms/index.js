@@ -1,3 +1,4 @@
+import { audit } from '../../control.js'
 import { Server } from 'socket.io'
 import cookieParser from 'cookie-parser'
 import { z } from 'zod'
@@ -27,6 +28,7 @@ export function sockets(http, app) {
     }
   })
   io.on('connection', (s) => {
+    audit('Socket connected', s.user.id)
     s.join('user:' + s.user.id)
     const expiry = setTimeout(
       () => s.disconnect(true),
@@ -35,6 +37,7 @@ export function sockets(http, app) {
     let count = 0
     const reset = setInterval(() => (count = 0), 1000)
     s.on('disconnect', () => {
+      audit('Socket disconnected', s.user.id, s.room)
       clearTimeout(expiry)
       clearInterval(reset)
       if (s.room) serial(s.room, () => leave(s)).catch(failure)
@@ -55,9 +58,12 @@ export function sockets(http, app) {
             return fn(data, id)
           }
           const result = await (mode === 'serial' ? serial(id, run) : run())
+          if (!event.startsWith('webrtc:'))
+            audit(event, s.user.id, id || s.room)
           reply({ ok: true, result })
         } catch (e) {
           const [status, error] = failure(e)
+          audit(event, s.user.id, s.room, status)
           reply({ status, error })
         }
       })

@@ -45,7 +45,12 @@ export const Post = model(
 );
 export const Comment = model(
   "Comment",
-  { authorId: id, postId: id, content: String },
+  {
+    authorId: id,
+    postId: id,
+    content: String,
+    visibility: { type: String, default: "public" },
+  },
   [{ postId: 1 }],
 );
 export const Like = model("Like", { userId: id, postId: id }, [{ postId: 1 }], {

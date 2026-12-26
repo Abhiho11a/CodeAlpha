@@ -11,7 +11,10 @@ export async function authenticate(input, signup) {
       passwordHash: await bcrypt.hash(input.password, 12),
     });
   } else {
-    user = await User.findOne({ email: input.email }).select("+passwordHash");
+    user = await User.findOne({
+      email: input.email,
+      accountStatus: { $ne: "suspended" },
+    }).select("+passwordHash");
     check(
       user && (await bcrypt.compare(input.password, user.passwordHash)),
       "Invalid email or password",
@@ -36,7 +39,10 @@ export async function identify(token) {
   } catch {
     check(false, "Please sign in", 401);
   }
-  const user = await User.findById(claims.sub);
+  const user = await User.findOne({
+    _id: claims.sub,
+    accountStatus: { $ne: "suspended" },
+  });
   check(user && user.version === claims.version, "Session expired", 401);
   return user;
 }

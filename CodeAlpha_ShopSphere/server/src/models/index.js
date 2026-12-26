@@ -14,6 +14,7 @@ function model(name, fields, indexes = []) {
 export const User = model("User", {
   name: String,
   email: { ...unique, lowercase: true, trim: true },
+  accountStatus: { type: String, select: false },
   passwordHash: { type: String, select: false, required: true },
   role: { type: String, enum: ["customer", "admin"], default: "customer" },
   phone: String,

@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { control } from './control.js'
 import express from 'express'
 import http from 'node:http'
 import helmet from 'helmet'
@@ -34,6 +35,7 @@ export function createApp() {
     cookieParser(),
     express.json({ limit: '32kb' }),
   )
+  control(app, origin, io)
   app.use('/api/v1', api)
   api.get('/health', (req, res) => {
     const ok = mongoose.connection.readyState === 1

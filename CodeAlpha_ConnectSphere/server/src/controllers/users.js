@@ -15,7 +15,7 @@ export async function user(req) {
     "Profile unavailable",
   );
   const [posts, followers, followingCount, edge] = await Promise.all([
-    Post.countDocuments({ authorId: u._id }),
+    Post.countDocuments({ authorId: u._id, visibility: { $ne: "hidden" } }),
     Follow.countDocuments({ followingId: u._id }),
     Follow.countDocuments({ followerId: u._id }),
     Follow.exists({ followingId: u._id, followerId: req.user.id }),

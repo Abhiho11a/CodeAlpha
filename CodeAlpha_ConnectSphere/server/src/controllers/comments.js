@@ -7,7 +7,12 @@ const body = z.object({ content: z.string().trim().min(1).max(500) }).strict();
 export async function comments(req) {
   const p = await getPost(req);
   if (req.method === "GET")
-    return page(Comment, { postId: p._id }, req, (rows) => attach(rows));
+    return page(
+      Comment,
+      { postId: p._id, visibility: { $ne: "hidden" } },
+      req,
+      (rows) => attach(rows),
+    );
   const c = await Comment.create({
     ...body.parse(req.body),
     postId: p._id,

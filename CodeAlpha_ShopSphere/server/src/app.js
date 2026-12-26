@@ -1,3 +1,4 @@
+import { control } from "./control.js";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -22,6 +23,7 @@ app.use(
     message: { error: "Please slow down" },
   }),
 );
+control(app, origin);
 app.use((req, res, next) => {
   res.set("Cache-Control", "no-store");
   res.on("finish", () =>
@@ -47,11 +49,9 @@ app.use((err, req, res, next) => {
         .join(", "),
     });
   if (err.name === "VersionError")
-    return res
-      .status(409)
-      .json({
-        error: "Record changed. Reopen the editor to see the latest values.",
-      });
+    return res.status(409).json({
+      error: "Record changed. Reopen the editor to see the latest values.",
+    });
   if (err.code === 11000)
     return res.status(409).json({ error: "Email, name or SKU already in use" });
   const status = err.status || 500;

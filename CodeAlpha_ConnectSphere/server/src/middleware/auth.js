@@ -9,6 +9,7 @@ export const cookie = {
   path: "/",
 };
 export function issue(res, user) {
+  res.locals.actor = user.id;
   res.cookie(
     "sphere",
     jwt.sign({ sub: String(user._id), v: user.version }, secret, {

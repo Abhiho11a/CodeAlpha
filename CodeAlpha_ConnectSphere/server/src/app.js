@@ -1,3 +1,4 @@
+import { control } from "./control.js";
 import express from "express";
 import { createServer } from "node:http";
 import helmet from "helmet";
@@ -19,6 +20,7 @@ app.use(
   helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }),
   cors({ origin, credentials: true }),
 );
+control(app, origin);
 app.use((req, res, next) => {
   if (
     !["GET", "HEAD"].includes(req.method) &&

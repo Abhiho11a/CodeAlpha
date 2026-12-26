@@ -11,5 +11,10 @@ export async function feed(req) {
       : req.query.q !== undefined
         ? { content: term(req) }
         : { authorId: { $ne: req.user._id } };
-  return page(Post, filter, req, enrich(req));
+  return page(
+    Post,
+    { ...filter, visibility: { $ne: "hidden" } },
+    req,
+    enrich(req),
+  );
 }

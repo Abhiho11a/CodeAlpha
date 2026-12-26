@@ -1,0 +1,329 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  --accent: #3655be;
+  --soft: #edf2ff;
+  margin: 0;
+  background: #f4f6fa;
+  color: #172339;
+  font:
+    15px/1.48 system-ui,
+    sans-serif;
+}
+.ConnectSphere {
+  --accent: #006957;
+  --soft: #e3f5ee;
+}
+.SyncMeet {
+  --accent: #6241bb;
+  --soft: #f2efff;
+}
+.ShopSphere {
+  --accent: #a24012;
+  --soft: #fff1e7;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+header div,
+.line,
+#filter,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header,
+.line {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dfe5ee;
+  padding: 16px max(4%, calc((100% - 1280px) / 2));
+}
+strong {
+  font-size: 19px;
+  letter-spacing: -0.65px;
+}
+small {
+  border-left: 1px solid #dbe0e9;
+  padding-left: 14px;
+  color: #51627b;
+}
+.logo {
+  background: var(--accent);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+main {
+  max-width: 1280px;
+  width: 92%;
+  margin: 42px auto 70px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -1.3px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -0.65px;
+}
+p,
+#range,
+#time {
+  color: #57677e;
+  font-size: 14px;
+}
+.label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+input,
+button {
+  border: 1px solid #cdd5e1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: white;
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button {
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover:enabled {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.box,
+#cards div,
+dialog {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid #dfe5ee;
+  box-shadow: 0 4px 12px #23365705;
+}
+#login {
+  max-width: 440px;
+  margin: 10vh auto;
+  padding: clamp(22px, 5vw, 38px);
+}
+#login h1 {
+  font-size: 27px;
+  margin: 8px 0;
+}
+label {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#login input,
+#login button {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  font-size: 16px;
+}
+#login button {
+  margin-top: 26px;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+#cards div {
+  padding: 20px 24px;
+  color: #566680;
+  font-size: 14px;
+}
+#cards b {
+  display: block;
+  font-size: 32px;
+  color: #172339;
+  font-variant-numeric: tabular-nums;
+}
+#cards div:first-child {
+  background: var(--accent);
+  color: white;
+}
+#cards div:first-child b {
+  color: white;
+}
+nav {
+  overflow: auto;
+  border-bottom: 1px solid #dfe5ee;
+  padding: 10px 18px;
+  gap: 3px;
+}
+nav button {
+  white-space: nowrap;
+  border-color: transparent;
+  color: #52647a;
+}
+nav [aria-current='true'] {
+  color: var(--accent);
+  background: var(--soft);
+}
+.toolbar,
+.settings,
+footer {
+  padding: 20px 24px;
+}
+.settings {
+  margin-top: 20px;
+}
+#filter {
+  gap: 7px;
+}
+#help {
+  padding: 0 24px 18px;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  width: 100%;
+}
+th,
+td {
+  padding: 14px 20px;
+  border-bottom: 1px solid #e6ebf1;
+}
+th {
+  background: #f7f9fc;
+  font-size: 12px;
+  white-space: nowrap;
+  color: #53637b;
+}
+td {
+  min-width: 98px;
+  max-width: 330px;
+  overflow-wrap: anywhere;
+}
+td:first-child {
+  min-width: 158px;
+  font-weight: 600;
+}
+td button {
+  margin: 2px;
+  font-size: 13px;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+td:last-child {
+  min-width: 150px;
+}
+td code {
+  font-size: 12px;
+}
+.bad {
+  color: #ab321f;
+}
+.good {
+  color: #086343;
+}
+#error {
+  color: #8b281c;
+  background: #ffebe6;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+#progress {
+  margin-top: 16px;
+}
+dialog {
+  padding: 28px;
+  max-width: min(430px, 92vw);
+}
+dialog p {
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #14213880;
+}
+@media (max-width: 760px) {
+  #cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  #cards div {
+    padding: 14px;
+  }
+  #cards b {
+    font-size: 25px;
+  }
+  header small {
+    display: none;
+  }
+  header,
+  header div {
+    gap: 8px;
+  }
+  header a {
+    font-size: 13px;
+  }
+  main {
+    margin-top: 24px;
+  }
+  .toolbar,
+  .settings,
+  footer {
+    padding: 15px;
+  }
+  #filter,
+  #query {
+    width: 100%;
+  }
+  #help {
+    padding: 0 15px 14px;
+  }
+  nav {
+    padding: 8px;
+  }
+  th,
+  td {
+    padding: 12px;
+  }
+}

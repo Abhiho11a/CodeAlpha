@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="same-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ShopSphere · Administration</title>
+    <link rel="stylesheet" href="/control/style.css" />
+    <script src="/control/app.js" defer></script>
+  </head>
+  <body class="ShopSphere">
+    <header>
+      <div>
+        <b class="logo">S</b><strong>ShopSphere</strong
+        ><small>Administration</small>
+      </div>
+      <div>
+        <a href="/">Visit site ↗</a><button hidden id="logout">Sign out</button>
+      </div>
+    </header>
+    <main>
+      <p role="alert" id="error" hidden></p>
+      <form id="login" class="box" hidden method="post">
+        <span class="label">SITE ADMINISTRATOR</span>
+        <h1>Sign in to ShopSphere</h1>
+        <p>Use your separate administrator credentials.</p>
+        <label
+          >Username<input
+            autocomplete="username"
+            id="username"
+            required
+            maxlength="64"
+        /></label>
+        <label
+          >Password<input
+            type="password"
+            id="password"
+            autocomplete="current-password"
+            required
+            maxlength="72"
+        /></label>
+        <button class="primary">Sign in</button>
+      </form>
+      <div id="panel" hidden>
+        <div class="line">
+          <div>
+            <span class="label">ShopSphere</span>
+            <h1>Site overview</h1>
+          </div>
+          <div class="line">
+            <span id="time"></span><button id="refresh">Refresh</button>
+          </div>
+        </div>
+        <div id="cards"></div>
+        <section class="box">
+          <nav aria-label="Management sections" id="tabs"></nav>
+          <div class="line toolbar">
+            <h2 id="title">Activity</h2>
+            <form id="filter">
+              <input
+                id="query"
+                aria-label="Search records"
+                placeholder="Search by text or ID"
+                type="search"
+                maxlength="80"
+              /><button>Search</button>
+            </form>
+          </div>
+          <p id="help"></p>
+          <div class="scroll">
+            <table>
+              <thead id="head"></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <footer class="line">
+            <span id="range" role="status"></span>
+            <div>
+              <button id="prev">Previous</button>
+              <button id="next">Next</button>
+            </div>
+          </footer>
+        </section>
+        <section class="box line settings">
+          <div>
+            <h2>New registrations</h2>
+            <p id="policy"></p>
+          </div>
+          <button id="registration"></button>
+        </section>
+      </div>
+      <p id="progress" role="status">Checking administrator session…</p>
+    </main>
+    <dialog id="confirm">
+      <h2 id="question"></h2>
+      <p id="detail"></p>
+      <form method="dialog">
+        <button value="no" autofocus>Cancel</button>
+        <button value="yes" class="primary">Confirm</button>
+      </form>
+    </dialog>
+  </body>
+</html>

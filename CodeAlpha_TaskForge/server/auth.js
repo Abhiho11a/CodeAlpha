@@ -19,7 +19,10 @@ export async function authenticate(token) {
     expiresAt: { $gt: new Date() },
   })
   check(session, 401, 'Session expired')
-  const user = await User.findById(session.userId)
+  const user = await User.findOne({
+    _id: session.userId,
+    accountStatus: { $ne: 'suspended' },
+  })
   check(user, 401, 'Sign in required')
   return { user, sid: session.id, expires: session.expiresAt }
 }
@@ -49,9 +52,10 @@ export function authRoutes(api, io) {
             passwordHash: await bcrypt.hash(data.password, 12),
           })
         else {
-          user = await User.findOne({ email: data.email }).select(
-            '+passwordHash',
-          )
+          user = await User.findOne({
+            email: data.email,
+            accountStatus: { $ne: 'suspended' },
+          }).select('+passwordHash')
           check(
             user && (await bcrypt.compare(data.password, user.passwordHash)),
             401,
@@ -62,6 +66,7 @@ export function authRoutes(api, io) {
           userId: user.id,
           expiresAt: new Date(Date.now() + 28800000),
         })
+        res.locals.actor = user.id
         const token = jwt.sign(
           { sid: session.id, sub: user.id },
           process.env.JWT_SECRET,

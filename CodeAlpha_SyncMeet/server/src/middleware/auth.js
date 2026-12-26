@@ -15,6 +15,7 @@ export const profile = (u) => ({
   avatar: u.avatar,
 })
 export function issue(res, u) {
+  res.locals.actor = u.id
   res
     .cookie(
       'session',
@@ -33,7 +34,11 @@ export async function identify(token) {
     check(false, 401, 'Sign in to continue')
   }
   const user = check(
-    await User.findOne({ _id: data.sub, version: data.v }),
+    await User.findOne({
+      _id: data.sub,
+      version: data.v,
+      accountStatus: { $ne: 'suspended' },
+    }),
     401,
     'Session expired',
   )

@@ -2,7 +2,10 @@ import { Like, Comment, Post } from "../models/index.js";
 import { attach, check } from "../utils/page.js";
 export async function getPost(req) {
   return check(
-    await Post.findById(req.params.postId).lean(),
+    await Post.findOne({
+      _id: req.params.postId,
+      visibility: { $ne: "hidden" },
+    }).lean(),
     404,
     "Post unavailable",
   );
@@ -20,7 +23,7 @@ export const enrich = (req) => async (rows) => {
     return new Map(
       (
         await Model.aggregate([
-          { $match: { postId } },
+          { $match: { postId, visibility: { $ne: "hidden" } } },
           { $group: { _id: "$postId", n: { $sum: 1 } } },
         ])
       ).map((x) => [String(x._id), x.n]),

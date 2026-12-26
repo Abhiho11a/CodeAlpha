@@ -22,6 +22,7 @@ export const User = model(
     name: String,
     email: String,
     avatar: String,
+    accountStatus: { type: String, select: false },
     passwordHash: { type: String, select: false },
   },
   [{ email: 1 }, unique],

@@ -1,4 +1,5 @@
 import { existsSync } from 'node:fs'
+import { control } from './control.js'
 import express from 'express'
 import helmet from 'helmet'
 import cors from 'cors'
@@ -26,6 +27,7 @@ app.use(
   cookieParser(),
   express.json({ limit: '32kb' }),
 )
+control(app, origin)
 app.use(
   '/api/v1',
   rateLimit({

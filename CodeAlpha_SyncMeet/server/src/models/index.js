@@ -9,6 +9,7 @@ export const User = model('User', {
   name: String,
   email: { type: String, unique: true },
   avatar: String,
+  accountStatus: { type: String, select: false },
   passwordHash: String,
   version: { type: Number, default: 0 },
 })

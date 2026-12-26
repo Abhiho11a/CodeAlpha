@@ -1,3 +1,4 @@
+import { audit } from "../control.js";
 import { Server } from "socket.io";
 import cookieParser from "cookie-parser";
 import jwt from "jsonwebtoken";
@@ -21,6 +22,10 @@ export function sockets(server) {
     }
   });
   io.on("connection", (socket) => {
+    audit("Socket connected", socket.data.uid);
+    socket.on("disconnect", () =>
+      audit("Socket disconnected", socket.data.uid),
+    );
     socket.join(socket.data.uid);
     const timeout = setTimeout(
       () => socket.disconnect(true),

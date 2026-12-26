@@ -8,6 +8,18 @@ NODE_VERSION = "24"
 [context.production.environment]
 VITE_API_ORIGIN = "https://taskforge-3swj.onrender.com"
 
+[[redirects]]
+from = "/control-api/*"
+to = "https://taskforge-3swj.onrender.com/control-api/:splat"
+status = 200
+force = true
+
+[[headers]]
+for = "/control/*"
+[headers.values]
+X-Frame-Options = "DENY"
+Cache-Control = "no-store"
+
 # SPA fallback
 [[redirects]]
 from = "/*"

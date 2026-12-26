@@ -1,3 +1,4 @@
+import { audit } from './control.js'
 import { Server } from 'socket.io'
 import cookieParser from 'cookie-parser'
 import { authenticate } from './auth.js'
@@ -20,6 +21,8 @@ export function sockets(server, origin) {
   })
   io.on('connection', (s) => {
     const { user, sid, expires } = s.data
+    audit('Socket connected', user.id)
+    s.on('disconnect', () => audit('Socket disconnected', user.id))
     s.join('u:' + user.id)
     s.join('s:' + sid)
     const timer = setTimeout(

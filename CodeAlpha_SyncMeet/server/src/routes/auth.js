@@ -35,7 +35,7 @@ accounts.post('/register', async (req, res) => {
 })
 accounts.post('/login', async (req, res) => {
   const { email, password } = login.parse(req.body)
-  const u = await User.findOne({ email })
+  const u = await User.findOne({ email, accountStatus: { $ne: 'suspended' } })
   check(
     u && (await bcrypt.compare(password, u.passwordHash)),
     401,

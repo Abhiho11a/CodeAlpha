@@ -19,6 +19,7 @@ export const sign = (signup) =>
         (signup ? register : login).parse(req.body),
         signup,
       );
+      res.locals.actor = user.id;
       res.cookie("session", token, { ...options, maxAge: 28800000 });
       return user;
     },
