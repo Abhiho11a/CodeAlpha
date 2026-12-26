@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import express from 'express'
 import http from 'node:http'
 import helmet from 'helmet'
@@ -51,7 +52,9 @@ export function createApp() {
   authRoutes(api, io)
   routes(api, io)
   api.use((req, res) => res.status(404).json({ error: 'Unknown route' }))
-  if (process.env.NODE_ENV === 'production') {
+  if (!existsSync('client/dist/index.html')) {
+    app.get('/', (req, res) => res.redirect('/api/v1/health'))
+  } else if (process.env.NODE_ENV === 'production') {
     app.use(express.static('client/dist'))
     app.get('/{*path}', (req, res) =>
       res.sendFile('client/dist/index.html', { root: process.cwd() }),

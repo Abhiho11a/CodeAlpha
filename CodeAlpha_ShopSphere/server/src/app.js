@@ -35,6 +35,7 @@ app.use((req, res, next) => {
     return res.status(403).json({ error: "Untrusted request" });
   next();
 });
+app.get("/", (req, res) => res.redirect("/api/v1/health"));
 app.use("/api/v1", express.json({ limit: "32kb" }), cookieParser(), api);
 app.use((req, res) => res.status(404).json({ error: "Not found" }));
 app.use((err, req, res, next) => {

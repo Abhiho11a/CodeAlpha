@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import express from 'express'
 import helmet from 'helmet'
 import cors from 'cors'
@@ -51,7 +52,11 @@ app.use((e, req, res, next) => {
   res.status(status).json({ error })
 })
 api.use('/meetings', auth, meetings)
-app.use(express.static('client/dist'))
-app.get('/{*path}', (req, res) =>
-  res.sendFile('client/dist/index.html', { root: process.cwd() }),
-)
+if (existsSync('client/dist/index.html')) {
+  app.use(express.static('client/dist'))
+  app.get('/{*path}', (req, res) =>
+    res.sendFile('client/dist/index.html', { root: process.cwd() }),
+  )
+} else {
+  app.get('/', (req, res) => res.redirect('/api/v1/health'))
+}

@@ -51,6 +51,7 @@ app.get("/uploads/:file", async (req, res, next) => {
   }
 });
 app.use("/uploads", express.static("uploads", { index: false }));
+app.get("/", (req, res) => res.redirect("/api/v1/health"));
 app.use("/api/v1", cookieParser(), express.json({ limit: "32kb" }), api);
 app.use((req, res) => res.status(404).json({ error: "Route not found" }));
 app.use((err, req, res, next) => {

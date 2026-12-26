@@ -5,6 +5,9 @@ publish = "client/dist"
 [build.environment]
 NODE_VERSION = "24"
 
+[context.production.environment]
+VITE_API_ORIGIN = "https://taskforge-3swj.onrender.com"
+
 # SPA fallback
 [[redirects]]
 from = "/*"
